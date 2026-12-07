@@ -2966,7 +2966,7 @@ function renderEstacionamento() {
 
   $('#est-fonte').innerHTML = 'Fonte: <a href="' + esc(E.fonte) + '" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">' +
     esc(E.titulo_fonte) + '</a>, planilha mantida pela diretoria financeira · dados de ' + esc(E.atualizado) +
-    '. As contas pendentes de setembro — água, energia, IPTU e taxa de lixo — também constam do contas a pagar do Campos Hall para outubro. Vale conferir as duas listas antes de pagar, para não pagar duas vezes.';
+    '. As contas que o operador costuma assumir — água, energia, IPTU e taxa de lixo — também constam do contas a pagar do Campos Hall de ' + esc(DB.meta.pagar_mes) + '. Vale conferir as duas listas antes de pagar, para não pagar duas vezes.';
   icons();
 }
 
