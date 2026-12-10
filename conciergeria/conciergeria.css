@@ -1,6 +1,6 @@
 /* Conciergeria Campos Hall — identidade do site camposhall.com.br:
    preto e off-white, Lineal nos títulos, Overused Grotesk no texto, cantos retos.
-   O laranja vem do tratamento das fotos do site. */
+   O coral (#FF4F3F) é o da curadoria de parceiros do Campos Hall. */
 @font-face{font-family:"Lineal";src:url("fonts/Lineal-Black.woff") format("woff");font-weight:900;font-style:normal;font-display:swap}
 @font-face{font-family:"Lineal";src:url("fonts/Lineal-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Overused Grotesk";src:url("fonts/OverusedGrotesk-Roman.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
@@ -8,7 +8,7 @@
 
 :root{
   --bg:#F8F6F3; --sand:#EDE7DF; --ink:#0F0F0F; --ink2:#191919; --step:#2B2B2B;
-  --muted:#626262; --on-dark:#F8F6F3; --on-dark-muted:#BABABA; --accent:#E58432; --line:#CFC7BB;
+  --muted:#626262; --on-dark:#F8F6F3; --on-dark-muted:#BABABA; --accent:#FF4F3F; --line:#CFC7BB;
   --display:"Lineal","Overused Grotesk",system-ui,sans-serif;
   --body:"Overused Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 24px 2px;border:2px solid var(--ink);background:var(--ink);color:var(--on-dark);font-family:var(--display);font-weight:700;font-size:18px;text-decoration:none;border-radius:0;text-align:center}
 .btn:hover{background:var(--ink2)}
 .btn.acento{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.btn.acento:hover{background:#F0934A}
+.btn.acento:hover{background:#FF6B5D}
 .btn.vazado{background:transparent;border-color:var(--on-dark);color:var(--on-dark)}
 .btn.vazado:hover{background:var(--on-dark);color:var(--ink)}
 .btn.claro{background:transparent;color:var(--ink)}
