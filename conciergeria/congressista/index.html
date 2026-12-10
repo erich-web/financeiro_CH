@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conciergeria Campos Hall para congressistas</title>
+<meta name="description" content="Protótipo: hotel com traslado, mesa e passeio para quem vem a um evento no Campos Hall.">
+<meta property="og:title" content="Conciergeria Campos Hall">
+<meta property="og:description" content="Você cuida do congresso. A serra fica com a gente. Protótipo para os sócios.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../conciergeria.css">
+<style>
+body{font-size:17px}
+.topo{padding-top:18px;padding-bottom:6px}
+.marca svg{height:38px}
+h1{font-size:clamp(34px,8.6vw,46px);letter-spacing:-0.01em}
+.abre{display:flex;flex-direction:column;gap:18px;padding-top:22px;padding-bottom:36px}
+.abre .sub{color:var(--on-dark-muted)}
+.vantagens{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;font-weight:600}
+.vantagens li{padding:13px 14px 11px;background:var(--ink2);border:1px solid #2E2E2E}
+.bloco{padding-top:40px;display:flex;flex-direction:column;gap:14px}
+.titulo{display:flex;align-items:center;gap:14px}
+.titulo h2{font-size:32px}
+.passe{background:var(--sand);padding:22px;display:flex;flex-direction:column;gap:14px}
+.passe h2{font-size:24px}
+.selos{display:flex;gap:10px}
+.selos div{flex:1 1 0;min-width:0;aspect-ratio:1/1;border:2px dashed var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.selos div b{font-family:var(--display);font-weight:700;font-size:16px}
+.selos div span{font-size:12px;color:var(--muted)}
+.selos div.on{background:var(--accent);border:2px solid var(--accent)}
+.selos div.on span{color:var(--ink)}
+.oferta{background:var(--sand);padding:20px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--sand)}
+.oferta.on{border-color:var(--ink)}
+.oferta .de{font-size:14px;font-weight:600}
+.oferta .perks{white-space:pre-line;color:var(--muted);font-size:15px}
+.oferta .preco{font-weight:600}
+.oferta .btn{min-height:48px;font-size:16px}
+.oferta.on .btn{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.pedido{padding:22px;display:flex;flex-direction:column;gap:12px}
+.pedido h2{font-size:24px}
+.pedido ul{padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.pedido .aviso{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="dark">
+<header class="narrow topo"><a class="marca" href="https://camposhall.com.br/" aria-label="Campos Hall, site oficial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 62" role="img" aria-label="Campos Hall" fill="currentColor"><polygon points="15 15.9 52.5 15.9 52.5 .9 0 .9 0 60.9 30 60.9 30 45.9 15 45.9 15 15.9"/><polygon points="37.5 60.9 52.5 60.9 52.5 38.4 67.5 38.4 67.5 60.9 82.6 60.9 82.6 23.4 37.5 23.4 37.5 60.9"/><rect x="67.5" y=".9" width="15" height="15"/><path d="M102.3,34c1.5.9,3.1,1.3,4.9,1.3v-3c-1.2,0-2.4-.3-3.4-.9-1-.6-1.8-1.4-2.4-2.4-.6-1-.9-2.2-.9-3.4s.3-2.4.9-3.4c.6-1,1.4-1.8,2.4-2.4,1-.6,2.2-.9,3.4-.9v-3c-1.8,0-3.5.4-4.9,1.3-2.9,1.7-4.8,4.7-4.8,8.4s.4,3.5,1.3,4.9c.9,1.5,2,2.6,3.5,3.5Z"/><path d="M114.3,35.1c1.3,0,2.4-.3,3.5-.9.5-.3,1-.7,1.4-1.1v1.8h2v-13.5h-2v1.8c-.4-.4-.9-.8-1.4-1.1-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9ZM110.8,26.1c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2Z"/><polygon points="137 21.3 132.7 30 128.4 21.3 125 21.3 122.8 34.9 125.8 34.9 127.3 25.7 132.7 35.8 132.7 35.8 138.1 25.7 139.6 34.9 142.5 34.9 140.3 21.3 137 21.3"/><path d="M154.6,22.1c-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-.6.3-1,.7-1.5,1.1v-1.9h-2v18.8h3v-6.3c.2.1.3.2.5.3,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c1.1-.6,1.9-1.5,2.5-2.5.6-1.1.9-2.2.9-3.5s-.3-2.4-.9-3.5c-.6-1.1-1.5-1.9-2.5-2.5ZM154.5,30.1c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><path d="M169.1,22.1c-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c1.1-.6,1.9-1.5,2.5-2.5.6-1.1.9-2.2.9-3.5s-.3-2.4-.9-3.5c-.6-1.1-1.5-1.9-2.5-2.5ZM169.1,30.1c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><path d="M182.4,28.9c-.4-.7-1-1.2-1.7-1.6-.7-.4-1.6-.6-2.6-.6-.5,0-.9-.2-1.2-.5-.3-.3-.5-.7-.5-1.2s.2-.8.5-1.1.7-.5,1.2-.5.9.2,1.2.5c.3.3.5.7.5,1.1v.2h2.9c0-.9-.2-1.6-.6-2.3-.4-.6-.9-1.1-1.7-1.5-.7-.4-1.5-.5-2.4-.5s-1.8.2-2.5.6c-.7.4-1.3.9-1.7,1.6-.4.7-.6,1.4-.6,2.1s.2,1.5.6,2.1c.4.7,1,1.2,1.7,1.6.7.4,1.6.6,2.5.6s.9.1,1.2.4c.3.3.5.7.5,1.2s-.2.8-.5,1.1c-.3.3-.7.5-1.2.5s-.9-.2-1.2-.5c-.3-.3-.5-.7-.5-1.1v-.2h-3.2c0,1.4.4,2.4,1.3,3.1s2.1,1.2,3.6,1.2,1.8-.2,2.6-.6c.7-.4,1.3-.9,1.7-1.5.4-.7.6-1.4.6-2.1s-.2-1.5-.6-2.1Z"/><polygon points="105.7 50.1 100.6 50.1 100.6 42.3 97.6 42.3 97.6 60.9 100.6 60.9 100.6 53.1 105.7 53.2 105.7 60.9 108.8 60.9 108.8 42.3 105.7 42.3 105.7 50.1"/><path d="M122.3,49.2c-.4-.4-.9-.8-1.4-1.1-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c.5-.3,1-.7,1.4-1.1v1.8h2v-13.5h-2v1.8ZM120.8,56.2c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><rect x="126.6" y="42.3" width="3" height="18.6"/><rect x="131.7" y="42.3" width="3" height="18.6"/></svg><span class="tag">Conciergeria</span></a></header>
+<div class="narrow abre">
+<p class="eyebrow">Só para quem vai ao Congresso Serra 2027</p>
+<h1>Você cuida do congresso. A serra fica com a gente.</h1>
+<p class="sub">Hotel com traslado até o Campos Hall, mesa reservada entre as sessões e passeio para o dia seguinte. Um concierge resolve tudo num atendimento só.</p>
+<ul class="vantagens">
+<li>Traslado do hotel até a porta do evento</li>
+<li>Late check-out no último dia</li>
+<li>Tarifa de congresso garantida até [data]</li>
+</ul>
+</div>
+</div>
+
+<main>
+<section class="narrow" style="padding-top:28px">
+<div class="passe" aria-live="polite">
+<h2>Passaporte da Serra</h2>
+<div class="selos" id="selos"></div>
+<p style="font-weight:600" id="selos-msg">Três selos, um de cada. Comece pelo hotel.</p>
+</div>
+</section>
+
+<section class="narrow bloco">
+<div class="titulo"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><path d="M53.7,29.9V6H5.9v23.9H0v17.9h5.8v6.2s6,0,6,0v-6.2h35.8v6.2s6,0,6,0v-6.2h6.4v-17.9h-6.3ZM11.8,12h35.8v12h-2.4v-5.9s-12,0-12,0v5.9h-7v-5.9s-12,0-12,0v5.9h-2.3v-12ZM54,41.9H6v-5.9h48v5.9Z"/></svg><h2>Dormir</h2></div>
+<p class="muted">Escolha um hotel. Todos com traslado e late check-out.</p>
+<div id="lista-dormir" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+
+<section class="narrow bloco">
+<div class="titulo"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><polygon points="53.3 0 53.3 6.7 46.7 6.7 46.7 33.4 53.3 33.4 53.3 60 60 60 60 0 53.3 0"/><polygon points="26.8 20 20 20 20 0 13.3 0 13.3 20 6.7 20 6.7 0 0 0 0 26.7 2 26.7 2 26.7 6.7 26.7 6.7 33.4 13.4 33.4 13.4 60 20 60 20 33.4 26.7 33.4 26.7 26.7 31.4 26.7 31.4 26.7 33.4 26.7 33.4 0 26.8 0 26.8 20"/></svg><h2>Comer</h2></div>
+<p class="muted">Mesa certa, sem fila, no intervalo que você tem.</p>
+<div id="lista-comer" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+
+<section class="narrow bloco">
+<div class="titulo"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><polygon points="0 54 0 42 12 42 12 30 24 30 24 18 36 18 36 30 48 30 48 42 60 42 60 54"/><rect x="44" y="4" width="10" height="10"/></svg><h2>Passear</h2></div>
+<p class="muted">Para acompanhantes durante as sessões, ou para você no dia seguinte.</p>
+<div id="lista-passear" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+
+<section class="narrow bloco">
+<div class="pedido dark" aria-live="polite">
+<h2>Seu pedido</h2>
+<p class="muted" id="vazio">Nada escolhido ainda. Comece pelo hotel.</p>
+<ul id="resumo"></ul>
+<button type="button" class="btn acento" id="enviar">Enviar pedido à Conciergeria</button>
+<p class="muted" id="retorno" hidden></p>
+</div>
+</section>
+</main>
+
+<footer class="narrow pe small muted" style="display:flex;flex-direction:column;gap:12px;padding-top:28px">
+<p>Reservar por aqui também ajuda o Congresso Serra 2027: uma parte do valor volta para o congresso.</p>
+<p>Protótipo para discussão entre os sócios. Ofertas, benefícios e valores são ilustrativos e dependem da adesão de cada parceiro.</p>
+<a class="link" href="../" style="color:var(--ink)">Ver a página do produtor</a>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var hotel = 'Traslado entre o hotel e o Campos Hall\nLate check-out no último dia\nEarly check-in, conforme disponibilidade';
+  var ofertas = [
+    { id: 'toriba', cat: 'dormir', titulo: 'Hotel Toriba', perks: hotel, preco: 'Tarifa de congresso: R$ [valor] a diária' },
+    { id: 'quebranoz', cat: 'dormir', titulo: 'Hotel Quebra-Noz', perks: hotel, preco: 'Tarifa de congresso: R$ [valor] a diária' },
+    { id: 'vilainglesa', cat: 'dormir', titulo: 'Hotel Vila Inglesa', perks: hotel, preco: 'Tarifa de congresso: R$ [valor] a diária' },
+    { id: 'almoco', cat: 'comer', de: 'Mercearia Campos', titulo: 'Almoço entre sessões', perks: 'Mesa garantida para o seu grupo\nMenu fechado, servido no tempo do intervalo\nConta única ou individual', preco: 'R$ [valor] por pessoa' },
+    { id: 'jantar', cat: 'comer', de: 'Restaurantes dos hotéis parceiros', titulo: 'Jantar do congresso', perks: 'Espaço reservado para grupos e palestrantes\nTraslado de ida e volta', preco: 'R$ [valor] por pessoa' },
+    { id: 'amantikir', cat: 'passear', de: 'Amantikir', titulo: 'Jardins do Amantikir', perks: 'Ingresso e traslado saindo do Campos Hall\nHorários para acompanhantes durante as sessões', preco: 'R$ [valor] por pessoa' },
+    { id: 'roteiro', cat: 'passear', de: '[Parceiro a definir]', titulo: 'Roteiro da serra no dia seguinte', perks: 'Para quem estica a viagem\nSaída do hotel, com late check-out garantido', preco: 'R$ [valor] por pessoa' }
+  ];
+  var sel = {};
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var tem = function (cat) { return ofertas.some(function (o) { return o.cat === cat && sel[o.id]; }); };
+
+  function desenhar() {
+    ['dormir', 'comer', 'passear'].forEach(function (cat) {
+      $('lista-' + cat).innerHTML = ofertas.filter(function (o) { return o.cat === cat; }).map(function (o) {
+        var on = !!sel[o.id];
+        return '<div class="oferta' + (on ? ' on' : '') + '">' + (o.de ? '<p class="de">' + esc(o.de) + '</p>' : '') +
+          '<h3>' + esc(o.titulo) + '</h3><p class="perks">' + esc(o.perks) + '</p><p class="preco">' + esc(o.preco) + '</p>' +
+          '<button type="button" class="btn" data-id="' + o.id + '" aria-pressed="' + on + '">' + (on ? 'No meu pedido · remover' : 'Adicionar ao pedido') + '</button></div>';
+      }).join('');
+    });
+    var nomes = [['Dormir', 'dormir'], ['Comer', 'comer'], ['Passear', 'passear']];
+    var qtd = 0;
+    $('selos').innerHTML = nomes.map(function (p) { var on = tem(p[1]); if (on) qtd++; return '<div' + (on ? ' class="on"' : '') + '><b>' + p[0] + '</b><span>' + (on ? 'carimbado' : 'falta este') + '</span></div>'; }).join('');
+    $('selos-msg').textContent = ['Três selos, um de cada. Comece pelo hotel.', '1 de 3 selos. Adicione mesa ou passeio para o segundo.', '2 de 3. Falta um selo para a cortesia dos parceiros.', 'Passaporte completo. Você ganha [cortesia dos parceiros] na chegada.'][qtd];
+    var itens = ofertas.filter(function (o) { return sel[o.id]; });
+    $('resumo').innerHTML = itens.map(function (o) { return '<li>' + esc(o.titulo) + '</li>'; }).join('');
+    $('vazio').hidden = itens.length > 0;
+    $('enviar').textContent = itens.length ? 'Enviar ' + itens.length + (itens.length === 1 ? ' item' : ' itens') + ' à Conciergeria' : 'Enviar pedido à Conciergeria';
+    $('retorno').hidden = true;
+  }
+  document.querySelector('main').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-id]');
+    if (!b) return;
+    var o = ofertas.filter(function (x) { return x.id === b.dataset.id; })[0];
+    if (o.cat === 'dormir') ofertas.forEach(function (x) { if (x.cat === 'dormir' && x.id !== o.id) delete sel[x.id]; });
+    if (sel[o.id]) delete sel[o.id]; else sel[o.id] = true;
+    desenhar();
+  });
+  $('enviar').addEventListener('click', function () {
+    var r = $('retorno');
+    var vazio = !ofertas.some(function (o) { return sel[o.id]; });
+    r.className = vazio ? 'aviso' : 'muted';
+    r.textContent = vazio ? 'Escolha pelo menos um item acima.' : 'Demonstração: no site real, este botão abre o WhatsApp da Conciergeria com a sua lista pronta. Um concierge confirma datas e valores antes de qualquer pagamento.';
+    r.hidden = false;
+  });
+  desenhar();
+})();
+</script>
+</body>
+</html>

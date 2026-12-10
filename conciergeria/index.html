@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conciergeria Campos Hall</title>
+<meta name="description" content="Protótipo: boas-vindas ao produtor, com cashback na locação a cada reserva dos congressistas nos parceiros do Campos Hall.">
+<meta property="og:title" content="Conciergeria Campos Hall">
+<meta property="og:description" content="Seu congressista bem atendido. Seu evento pode sair de graça. Protótipo para os sócios.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="conciergeria.css">
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .simbolo{position:absolute;right:-60px;bottom:-70px;width:520px;color:#1A1A1A;pointer-events:none}
+.hero-in{position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:56px;padding-bottom:88px}
+.hero-txt{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h1{font-size:clamp(36px,4.6vw,62px);letter-spacing:-0.01em}
+.hero-txt .sub{font-size:20px;max-width:34em;color:var(--on-dark-muted)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.placar{flex:0 1 360px;min-width:0;background:var(--ink2);border:1px solid #2E2E2E;padding:28px;display:flex;flex-direction:column;gap:10px}
+.placar .pct{font-family:var(--display);font-weight:900;font-size:104px;line-height:.95;color:var(--accent)}
+.placar .rot{font-family:var(--display);font-weight:700;font-size:22px}
+.barra{height:12px;background:var(--step)}
+.barra div{height:100%;background:var(--accent);width:0}
+.campos{flex:1 1 420px;min-width:0;background:var(--sand);padding:28px;display:flex;flex-direction:column;gap:14px}
+.campos label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.resultado{flex:1 1 420px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:18px}
+.numeros{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:flex-end}
+.numeros .g{font-family:var(--display);font-weight:900;font-size:52px;line-height:1}
+.numeros .g.ac{color:var(--accent)}
+.trilha{position:relative;height:132px}
+.trilha .base,.trilha .cheio div{position:absolute;inset:0;clip-path:polygon(0 100%,0 90%,10% 90%,10% 80%,20% 80%,20% 70%,30% 70%,30% 60%,40% 60%,40% 50%,50% 50%,50% 40%,60% 40%,60% 30%,70% 30%,70% 20%,80% 20%,80% 10%,90% 10%,90% 0,100% 0,100% 100%)}
+.trilha .base{background:var(--step)}
+.trilha .cheio{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.trilha .cheio div{background:var(--accent)}
+.escala{display:flex;justify-content:space-between;font-size:13px;color:var(--on-dark-muted)}
+.escala .pico{color:var(--accent);font-weight:600}
+.faixas{display:flex;flex-wrap:wrap;gap:8px}
+.faixas span{font-size:14px;font-weight:600;padding:7px 12px 6px;border:1px solid #5A5A5A;color:var(--on-dark-muted)}
+.faixas span.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.passaporte{background:var(--ink);color:var(--on-dark);padding:28px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+.passaporte .txt{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.selos{display:flex;gap:12px}
+.selos span{width:92px;height:92px;border:2px dashed #8A8A8A;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px}
+.kit-a{flex:1 1 360px;min-width:0;background:var(--sand);padding:28px;display:flex;flex-direction:column;gap:20px}
+.kit-b{flex:2 1 520px;min-width:0;background:var(--sand);padding:28px;display:flex;flex-direction:column;gap:16px}
+.endereco{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;padding:14px 16px;background:var(--bg);overflow-wrap:anywhere}
+.qr{display:flex;gap:16px;align-items:center}
+.qr .img{width:124px;height:124px;flex:none;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center}
+.qr .img img,.qr .img svg{width:100%;height:100%;display:block}
+.sep{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.momentos{display:flex;flex-wrap:wrap;gap:8px}
+.momentos button{min-height:44px;padding:3px 16px 1px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--display);font-weight:700;font-size:15px;border-radius:0}
+.momentos button[aria-pressed=true]{background:var(--ink);color:var(--on-dark)}
+.mensagem{white-space:pre-line;overflow-wrap:anywhere;padding:20px;background:var(--bg);flex:1}
+.copiar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (max-width:600px){.placar .pct{font-size:84px}.hero .simbolo{width:360px;right:-80px}}
+</style>
+</head>
+<body>
+
+<div class="dark hero">
+<div class="simbolo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.6 60" aria-hidden="true" fill="currentColor"><polygon points="15 15 52.5 15 52.5 0 0 0 0 60 30 60 30 45 15 45 15 15"/><polygon points="37.5 60 52.5 60 52.5 37.5 67.5 37.5 67.5 60 82.6 60 82.6 22.5 37.5 22.5 37.5 60"/><rect x="67.5" y="0" width="15" height="15"/></svg></div>
+<header class="wrap topo" style="position:relative">
+<a class="marca" href="https://camposhall.com.br/" aria-label="Campos Hall, site oficial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 62" role="img" aria-label="Campos Hall" fill="currentColor"><polygon points="15 15.9 52.5 15.9 52.5 .9 0 .9 0 60.9 30 60.9 30 45.9 15 45.9 15 15.9"/><polygon points="37.5 60.9 52.5 60.9 52.5 38.4 67.5 38.4 67.5 60.9 82.6 60.9 82.6 23.4 37.5 23.4 37.5 60.9"/><rect x="67.5" y=".9" width="15" height="15"/><path d="M102.3,34c1.5.9,3.1,1.3,4.9,1.3v-3c-1.2,0-2.4-.3-3.4-.9-1-.6-1.8-1.4-2.4-2.4-.6-1-.9-2.2-.9-3.4s.3-2.4.9-3.4c.6-1,1.4-1.8,2.4-2.4,1-.6,2.2-.9,3.4-.9v-3c-1.8,0-3.5.4-4.9,1.3-2.9,1.7-4.8,4.7-4.8,8.4s.4,3.5,1.3,4.9c.9,1.5,2,2.6,3.5,3.5Z"/><path d="M114.3,35.1c1.3,0,2.4-.3,3.5-.9.5-.3,1-.7,1.4-1.1v1.8h2v-13.5h-2v1.8c-.4-.4-.9-.8-1.4-1.1-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9ZM110.8,26.1c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2Z"/><polygon points="137 21.3 132.7 30 128.4 21.3 125 21.3 122.8 34.9 125.8 34.9 127.3 25.7 132.7 35.8 132.7 35.8 138.1 25.7 139.6 34.9 142.5 34.9 140.3 21.3 137 21.3"/><path d="M154.6,22.1c-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-.6.3-1,.7-1.5,1.1v-1.9h-2v18.8h3v-6.3c.2.1.3.2.5.3,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c1.1-.6,1.9-1.5,2.5-2.5.6-1.1.9-2.2.9-3.5s-.3-2.4-.9-3.5c-.6-1.1-1.5-1.9-2.5-2.5ZM154.5,30.1c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><path d="M169.1,22.1c-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c1.1-.6,1.9-1.5,2.5-2.5.6-1.1.9-2.2.9-3.5s-.3-2.4-.9-3.5c-.6-1.1-1.5-1.9-2.5-2.5ZM169.1,30.1c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><path d="M182.4,28.9c-.4-.7-1-1.2-1.7-1.6-.7-.4-1.6-.6-2.6-.6-.5,0-.9-.2-1.2-.5-.3-.3-.5-.7-.5-1.2s.2-.8.5-1.1.7-.5,1.2-.5.9.2,1.2.5c.3.3.5.7.5,1.1v.2h2.9c0-.9-.2-1.6-.6-2.3-.4-.6-.9-1.1-1.7-1.5-.7-.4-1.5-.5-2.4-.5s-1.8.2-2.5.6c-.7.4-1.3.9-1.7,1.6-.4.7-.6,1.4-.6,2.1s.2,1.5.6,2.1c.4.7,1,1.2,1.7,1.6.7.4,1.6.6,2.5.6s.9.1,1.2.4c.3.3.5.7.5,1.2s-.2.8-.5,1.1c-.3.3-.7.5-1.2.5s-.9-.2-1.2-.5c-.3-.3-.5-.7-.5-1.1v-.2h-3.2c0,1.4.4,2.4,1.3,3.1s2.1,1.2,3.6,1.2,1.8-.2,2.6-.6c.7-.4,1.3-.9,1.7-1.5.4-.7.6-1.4.6-2.1s-.2-1.5-.6-2.1Z"/><polygon points="105.7 50.1 100.6 50.1 100.6 42.3 97.6 42.3 97.6 60.9 100.6 60.9 100.6 53.1 105.7 53.2 105.7 60.9 108.8 60.9 108.8 42.3 105.7 42.3 105.7 50.1"/><path d="M122.3,49.2c-.4-.4-.9-.8-1.4-1.1-1.1-.6-2.2-.9-3.5-.9s-2.4.3-3.5.9c-1.1.6-1.9,1.5-2.5,2.5-.6,1.1-.9,2.2-.9,3.5s.3,2.4.9,3.5c.6,1.1,1.5,1.9,2.5,2.5,1.1.6,2.2.9,3.5.9s2.4-.3,3.5-.9c.5-.3,1-.7,1.4-1.1v1.8h2v-13.5h-2v1.8ZM120.8,56.2c-.4.6-.8,1.1-1.5,1.5-.6.4-1.3.5-2,.5s-1.4-.2-2-.5c-.6-.4-1.1-.8-1.5-1.5-.4-.6-.5-1.3-.5-2s.2-1.4.5-2c.4-.6.9-1.1,1.5-1.5.6-.4,1.3-.5,2-.5s1.4.2,2,.5c.6.4,1.1.8,1.5,1.5.4.6.5,1.3.5,2s-.2,1.4-.5,2Z"/><rect x="126.6" y="42.3" width="3" height="18.6"/><rect x="131.7" y="42.3" width="3" height="18.6"/></svg><span class="tag">Conciergeria</span></a>
+<a class="link" href="congressista/">Ver a página que o congressista recebe</a>
+</header>
+<div class="wrap hero-in">
+<div class="hero-txt">
+<p class="eyebrow">Bem-vindo ao Campos Hall · <span data-evento>Congresso Serra 2027</span></p>
+<h1>Seu congressista bem atendido. Seu evento pode sair de graça.</h1>
+<p class="sub">A Conciergeria reserva hotel com traslado, mesa e passeio para quem vem ao seu evento. A cada reserva, uma parte do valor volta para você como cashback na locação.</p>
+<div class="acoes">
+<a class="btn acento" href="#simulador">Simular meu cashback</a>
+<a class="btn vazado" href="#kit">Pegar meu kit de divulgação</a>
+</div>
+</div>
+<div class="placar" aria-live="polite">
+<p class="small muted">Na simulação desta página</p>
+<p class="pct tab"><span data-o="cobertura">71</span>%</p>
+<p class="rot">da locação de volta</p>
+<div class="barra"><div data-w="pct"></div></div>
+<p class="small muted"><span data-o="cashback">R$ 106.200</span> em cashback com <span data-o="aderentes">600</span> congressistas reservando pela Conciergeria.</p>
+</div>
+</div>
+</div>
+
+<main>
+<section class="wrap secao">
+<h2>Três passos, e só o primeiro é seu</h2>
+<div class="linha">
+<div class="card"><span class="num">1</span><h3>Você divulga um link</h3><p class="muted">Seu evento ganha um endereço e um QR próprios. As mensagens já vêm escritas, no momento certo de enviar.</p></div>
+<div class="card"><span class="num">2</span><h3>O congressista reserva com vantagem</h3><p class="muted">Tarifa de congresso, traslado até o Campos Hall e late check-out no último dia. Um concierge resolve hotel, mesa e passeio num atendimento só.</p></div>
+<div class="card"><span class="num">3</span><h3>O cashback abate a sua locação</h3><p class="muted">Cada reserva usada vira crédito no seu contrato. Você acompanha reserva a reserva e vê a locação diminuir.</p></div>
+</div>
+</section>
+
+<section class="wrap secao" id="simulador">
+<div class="cab"><h2>Quanto da sua locação volta</h2><p class="muted lead">Ajuste para o tamanho do seu evento. Quanto mais congressistas reservam pela Conciergeria, maior o percentual que volta para você.</p></div>
+<div class="linha">
+<div class="campos">
+<div><label for="s-n"><span>Congressistas no evento</span><span class="tab" data-o="n">1.200</span></label><input id="s-n" type="range" min="100" max="4000" step="50" value="1200"></div>
+<div><label for="s-adesao"><span>Quantos reservam pela Conciergeria</span><span class="tab"><span data-o="adesao">50</span>%</span></label><input id="s-adesao" type="range" min="5" max="80" step="5" value="50"></div>
+<div><label for="s-noites"><span>Noites de hospedagem</span><span class="tab" data-o="noites">3</span></label><input id="s-noites" type="range" min="1" max="5" step="1" value="3"></div>
+<div><label for="s-diaria"><span>Diária média</span><span class="tab" data-o="diaria">R$ 900</span></label><input id="s-diaria" type="range" min="300" max="2500" step="50" value="900"></div>
+<div><label for="s-extra"><span>Mesa e passeios, por pessoa</span><span class="tab" data-o="extra">R$ 250</span></label><input id="s-extra" type="range" min="0" max="1000" step="10" value="250"></div>
+<div><label for="s-locacao"><span>Valor da sua locação</span><span class="tab" data-o="locacao">R$ 150.000</span></label><input id="s-locacao" type="range" min="30000" max="500000" step="5000" value="150000"></div>
+</div>
+<div class="resultado dark" aria-live="polite">
+<div class="numeros">
+<div><p class="small muted">Cashback estimado</p><p class="g ac tab" data-o="cashback">R$ 106.200</p></div>
+<div><p class="small muted">Da locação</p><p class="g tab"><span data-o="cobertura">71</span>%</p></div>
+</div>
+<div class="trilha" role="img" aria-label="Degraus até o pico: quanto da locação já está coberto"><div class="base"></div><div class="cheio" id="cheio"><div></div></div></div>
+<div class="escala tab"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span class="pico">Pico: evento de graça</span></div>
+<p id="recado">Para zerar a locação: <strong>848 congressistas</strong> reservando, 71% do seu público.</p>
+<div class="faixas" id="faixas"><span>Até 29% reservando: 4%</span><span>De 30% a 49%: 5%</span><span class="on">50% ou mais: 6%</span></div>
+<p class="small muted">Volume reservado na simulação: <span data-o="volume">R$ 1.770.000</span>. Percentuais ilustrativos, a aprovar pelos sócios e parceiros.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap secao">
+<div class="cab"><h2>O que o seu congressista ganha</h2><p class="muted lead">Ele não reserva para ajudar o evento. Reserva porque fica melhor para ele. Estas são as vantagens que só existem pelo link do seu congresso.</p></div>
+<div class="linha">
+<div class="card"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><path d="M53.7,29.9V6H5.9v23.9H0v17.9h5.8v6.2s6,0,6,0v-6.2h35.8v6.2s6,0,6,0v-6.2h6.4v-17.9h-6.3ZM11.8,12h35.8v12h-2.4v-5.9s-12,0-12,0v5.9h-7v-5.9s-12,0-12,0v5.9h-2.3v-12ZM54,41.9H6v-5.9h48v5.9Z"/></svg><h3>Dormir</h3><p class="parceiros">Hotel Toriba · Hotel Quebra-Noz · Hotel Vila Inglesa</p><ul class="muted"><li>Tarifa de congresso, com quartos reservados para o evento</li><li>Traslado entre o hotel e o Campos Hall nos horários das sessões</li><li>Late check-out no último dia, sem correr do encerramento</li></ul></div>
+<div class="card"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><polygon points="53.3 0 53.3 6.7 46.7 6.7 46.7 33.4 53.3 33.4 53.3 60 60 60 60 0 53.3 0"/><polygon points="26.8 20 20 20 20 0 13.3 0 13.3 20 6.7 20 6.7 0 0 0 0 26.7 2 26.7 2 26.7 6.7 26.7 6.7 33.4 13.4 33.4 13.4 60 20 60 20 33.4 26.7 33.4 26.7 26.7 31.4 26.7 31.4 26.7 33.4 26.7 33.4 0 26.8 0 26.8 20"/></svg><h3>Comer</h3><p class="parceiros">Mercearia Campos · restaurantes dos hotéis</p><ul class="muted"><li>Almoço entre sessões com mesa garantida para grupos</li><li>Jantar de palestrantes e patrocinadores em espaço reservado</li><li>Menu fechado, com conta única ou individual</li></ul></div>
+<div class="card"><svg class="pict" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" aria-hidden="true" fill="currentColor"><polygon points="0 54 0 42 12 42 12 30 24 30 24 18 36 18 36 30 48 30 48 42 60 42 60 54"/><rect x="44" y="4" width="10" height="10"/></svg><h3>Passear</h3><p class="parceiros">Amantikir · roteiros da serra</p><ul class="muted"><li>Jardins do Amantikir com traslado saindo do Campos Hall</li><li>Programa para acompanhantes durante as sessões</li><li>Roteiro do dia seguinte para quem estica a viagem</li></ul></div>
+</div>
+<div class="passaporte">
+<div class="txt"><h3 style="font-size:28px">Passaporte da Serra</h3><p>Três selos: dormir, comer e passear. Quem reserva um de cada pela Conciergeria completa o passaporte e ganha uma cortesia dos parceiros. É o que leva o congressista do hotel para a mesa, e da mesa para o passeio.</p></div>
+<div class="selos" aria-hidden="true"><span>Dormir</span><span>Comer</span><span>Passear</span></div>
+</div>
+</section>
+
+<section class="wrap secao" id="kit">
+<div class="cab"><h2>Seu kit de divulgação, pronto para copiar</h2><p class="muted lead">Um link, um QR e cinco mensagens. Você só escolhe o momento.</p></div>
+<div class="linha">
+<div class="kit-a">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p class="small" style="font-weight:600">Link do seu evento (exemplo)</p>
+<p class="endereco" id="link">camposhall.com.br/conciergeria/congresso-serra-2027</p>
+<button type="button" class="btn" id="copiar-link" style="align-self:flex-start">Copiar link</button>
+</div>
+<div class="qr">
+<div class="img" id="qr" role="img" aria-label="QR code que abre a página do congressista"></div>
+<p class="small muted">QR de demonstração: aponte a câmera do celular para ver a página do congressista. No evento, ele vai para a credencial, o telão e o totem.</p>
+</div>
+<div class="sep"><p style="font-weight:600">Piloto automático</p><p class="small muted">Cole o link uma vez na página de inscrição confirmada da sua plataforma. Todo inscrito recebe a oferta na hora em que decide onde ficar.</p></div>
+</div>
+<div class="kit-b">
+<p class="small" style="font-weight:600">Quando enviar</p>
+<div class="momentos" id="momentos"></div>
+<p class="muted" id="dica"></p>
+<p class="mensagem" id="mensagem"></p>
+<div class="copiar"><button type="button" class="btn" id="copiar-msg">Copiar mensagem</button><span class="small muted">Serve para WhatsApp, e-mail e legenda de post.</span></div>
+</div>
+</div>
+</section>
+
+<section class="wrap secao">
+<div class="linha">
+<div class="card" style="flex:2 1 480px"><h2 style="font-size:28px">Como o cashback chega até você</h2>
+<ul class="muted" style="gap:8px"><li>Conta toda reserva feita pelo link, QR ou código do evento, depois de utilizada.</li><li>Você vê cada reserva no painel do evento, com parceiro, valor e cashback.</li><li>O crédito abate o saldo da locação. O que passar de 100% fica para a próxima edição.</li><li>Fechamento e extrato em até [30] dias após o evento.</li></ul></div>
+<div class="card preto dark" style="flex:1 1 300px"><h2 style="font-size:28px">Seu concierge</h2><p class="muted">Uma pessoa cuida do seu evento do contrato ao último check-out, e atende seus congressistas pelo nome do congresso.</p><p style="font-weight:600">[Nome do concierge]</p><p class="muted">Apoio a eventos: +55 12 99783-4300</p></div>
+</div>
+</section>
+</main>
+
+<footer class="wrap pe small muted">
+<p style="max-width:60em">Protótipo para discussão entre os sócios. Percentuais de cashback, benefícios, prazos e ofertas são ilustrativos e dependem de aprovação dos sócios do Campos Hall e da adesão de cada parceiro. O nome do evento e o endereço do link são exemplos.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  var EVENTO = 'Congresso Serra 2027';
+  var BASE = 4; // percentual da primeira faixa de cashback (ilustrativo)
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v) { return Math.round(v).toLocaleString('pt-BR'); };
+  var brl = function (v) { return 'R$ ' + num(v); };
+  var put = function (key, text) { document.querySelectorAll('[data-o="' + key + '"]').forEach(function (el) { el.textContent = text; }); };
+
+  function simular() {
+    var v = function (id) { return Number($('s-' + id).value); };
+    var n = v('n'), adesao = v('adesao'), noites = v('noites'), diaria = v('diaria'), extra = v('extra'), locacao = v('locacao');
+    var faixa = adesao < 30 ? 0 : adesao < 50 ? 1 : 2;
+    var taxa = (BASE + faixa) / 100;
+    var aderentes = Math.round(n * adesao / 100);
+    var ticket = noites * diaria + extra;
+    var volume = aderentes * ticket;
+    var cashback = volume * taxa;
+    var pct = Math.min(100, Math.round(cashback / locacao * 100));
+    var precisa = Math.ceil(locacao / (taxa * ticket));
+    put('n', num(n)); put('adesao', adesao); put('noites', noites); put('diaria', brl(diaria)); put('extra', brl(extra)); put('locacao', brl(locacao));
+    put('cashback', brl(cashback)); put('cobertura', pct); put('aderentes', num(aderentes)); put('volume', brl(volume));
+    document.querySelectorAll('[data-w="pct"]').forEach(function (el) { el.style.width = pct + '%'; });
+    $('cheio').style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+    var r = $('recado');
+    if (cashback >= locacao) r.innerHTML = '<strong>Evento de graça.</strong> O que passa de 100% vira crédito para a próxima edição: ' + brl(cashback - locacao) + '.';
+    else if (precisa <= n) r.innerHTML = 'Para zerar a locação: <strong>' + num(precisa) + ' congressistas</strong> reservando, ' + Math.round(precisa / n * 100) + '% do seu público.';
+    else r.textContent = 'Com este público, mesmo com todos reservando a locação não zera. Mais noites ou um evento maior levam ao pico.';
+    var rotulos = ['Até 29% reservando', 'De 30% a 49%', '50% ou mais'];
+    $('faixas').innerHTML = rotulos.map(function (t, i) { return '<span' + (i === faixa ? ' class="on"' : '') + '>' + t + ': ' + (BASE + i) + '%</span>'; }).join('');
+  }
+  ['n', 'adesao', 'noites', 'diaria', 'extra', 'locacao'].forEach(function (id) { $('s-' + id).addEventListener('input', simular); });
+  simular();
+
+  var link = $('link').textContent;
+  var momentos = [
+    { rotulo: 'Inscrição confirmada', dica: 'O melhor momento. Quem acabou de se inscrever está decidindo onde ficar.', msg: 'Inscrição confirmada no ' + EVENTO + '!\n\nAgora garanta a sua estadia: a Conciergeria do Campos Hall reserva seu hotel com traslado até o evento e late check-out no último dia, em condições só para congressistas.\n\nLeva dois minutos: ' + link },
+    { rotulo: '60 dias antes', dica: 'Os hotéis seguram quartos para o evento. Avise enquanto há escolha.', msg: 'Faltam 60 dias para o ' + EVENTO + '.\n\nOs hotéis parceiros do Campos Hall reservaram quartos com tarifa de congresso e traslado para os nossos participantes. Escolha o seu enquanto há opções: ' + link },
+    { rotulo: '30 dias antes', dica: 'Última chamada. Prazo curto faz o indeciso reservar.', msg: 'Última chamada para o ' + EVENTO + ': a tarifa de congresso dos hotéis parceiros vale até [data]. Depois disso, os quartos voltam para a venda normal.\n\nReserve pela Conciergeria: ' + link },
+    { rotulo: 'Semana do evento', dica: 'Hotel já está resolvido. Agora é hora de mesa e passeio.', msg: 'Chegou a semana do ' + EVENTO + '!\n\nJá pensou no almoço entre as sessões e no que fazer depois do encerramento? A Conciergeria tem mesas reservadas para grupos e passeios com traslado saindo do Campos Hall.\n\nVeja as opções: ' + link },
+    { rotulo: 'Durante o evento', dica: 'Para o telão, o crachá e o grupo de participantes.', msg: 'Aponte a câmera para o QR no credenciamento ou fale com a Conciergeria no saguão: mesa para hoje à noite, passeio para amanhã e late check-out para voltar sem pressa.\n\n' + link }
+  ];
+  var atual = 0;
+  function mostrar(i) {
+    atual = i;
+    $('momentos').innerHTML = momentos.map(function (m, k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === i) + '">' + m.rotulo + '</button>'; }).join('');
+    $('dica').textContent = momentos[i].dica;
+    $('mensagem').textContent = momentos[i].msg;
+    $('copiar-msg').textContent = 'Copiar mensagem';
+  }
+  $('momentos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mostrar(Number(b.dataset.k)); });
+  mostrar(0);
+
+  function copiar(botao, texto, rotulo) {
+    var ok = function () { botao.textContent = 'Copiado'; setTimeout(function () { botao.textContent = rotulo; }, 2000); };
+    var falhou = function () { botao.textContent = 'Selecione o texto e copie'; };
+    try { navigator.clipboard.writeText(texto).then(ok, falhou); } catch (e) { falhou(); }
+  }
+  $('copiar-link').addEventListener('click', function () { copiar(this, 'https://' + link, 'Copiar link'); });
+  $('copiar-msg').addEventListener('click', function () { copiar(this, momentos[atual].msg, 'Copiar mensagem'); });
+
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(new URL('congressista/', location.href).href);
+    qr.make();
+    $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (e) {
+    $('qr').textContent = 'QR';
+  }
+})();
+</script>
+</body>
+</html>
